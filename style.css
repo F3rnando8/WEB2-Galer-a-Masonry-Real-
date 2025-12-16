@@ -1,0 +1,113 @@
+/* Variables de Estilo */
+:root {
+    --bg-dark: #0a0b10;
+    --card-bg: #161b22;
+    --accent-glow: #00d2ff; /* Color del borde luminoso */
+    --text-primary: #e6edf3;
+    --text-secondary: #8b949e;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    background-color: var(--bg-dark);
+    font-family: 'Segoe UI', Roboto, sans-serif;
+    color: var(--text-primary);
+    padding: 10px;
+}
+
+/* CONTENEDOR MAESTRO */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr); /* 5 columnas en PC */
+    grid-auto-rows: 10px;
+    grid-auto-flow: dense;
+    gap: 15px;
+}
+
+/* LAS TARJETAS CON EFECTO LUMINOSO */
+.card {
+    background: var(--card-bg);
+    border-radius: 15px;
+    overflow: hidden;
+    grid-row: span 26;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    /* Borde sutil inicial */
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+/* Efecto Hover: Borde Luminoso y Sombra */
+.card:hover {
+    transform: translateY(-5px);
+    border-color: var(--accent-glow);
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+    z-index: 10;
+}
+
+/* Variantes Originales */
+.card-tall { grid-row: span 42; }
+.card-wide { grid-column: span 2; grid-row: span 26; }
+.card-big { grid-column: span 2; grid-row: span 42; }
+
+/* IMÁGENES */
+figure {
+    margin: 0;
+    flex-grow: 1;
+    height: 100%;
+    position: relative;
+}
+
+img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+    /* Filtro sutil para que brillen más al pasar el mouse */
+    filter: brightness(0.8);
+    transition: filter 0.3s ease;
+}
+
+.card:hover img {
+    filter: brightness(1);
+}
+
+/* CONTENIDO DE TEXTO */
+.card-content {
+    padding: 15px;
+    background: linear-gradient(to top, rgba(0,0,0,0.8), transparent);
+}
+
+.card-content h3 {
+    font-size: 1rem;
+    color: var(--accent-glow);
+    margin-bottom: 5px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.card-content p {
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+}
+
+/* RESPONSIVIDAD */
+@media (max-width: 1200px) {
+    .gallery-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 600px) {
+    .gallery-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 columnas en móvil */
+        gap: 10px;
+    }
+    .card-wide, .card-big {
+        grid-column: span 1; /* Para que no se rompa el diseño en móvil */
+    }
+}
